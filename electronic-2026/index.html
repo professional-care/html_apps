@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronic 2026 Hörliste</title>
+<meta name="claude:search" content="Hörliste mit den 30 besten Electronic-Alben 2026 nach Pitchfork, mit Albumcovern. Ein Tipp auf ein Cover öffnet das Album in Spotify, gehörte Alben lassen sich abhaken. Für das Handy gebaut: die Top 10 als Cover-Raster, die Plätze 11 bis 30 als kompakte Liste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: schmale Handy-Spalte. Top 10 als zweispaltiges Cover-Raster, 11 bis 30 als dichte Zeilenliste. */
+:root {
+  --paper: #eeeff5;
+  --surface: #ffffff;
+  --ink: #14162b;
+  --muted: #5d6079;
+  --line: #d5d7e4;
+  --accent: #2f3fe0;
+  --accent-ink: #ffffff;
+  --done: #0c7a5b;
+  --font-display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1020;
+    --surface: #1a1c33;
+    --ink: #eceefb;
+    --muted: #9a9dba;
+    --line: #2c2f4d;
+    --accent: #8f9bff;
+    --accent-ink: #0f1020;
+    --done: #4fd1a5;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1020;
+  --surface: #1a1c33;
+  --ink: #eceefb;
+  --muted: #9a9dba;
+  --line: #2c2f4d;
+  --accent: #8f9bff;
+  --accent-ink: #0f1020;
+  --done: #4fd1a5;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.4;
+}
+.page {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+header { display: flex; flex-direction: column; gap: 8px; }
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.lede { margin: 0; color: var(--muted); font-size: 15px; max-width: 60ch; }
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.progress { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.progress-label { font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.track { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.fill { height: 100%; width: 0; background: var(--done); transition: width .25s ease; }
+.filter {
+  font: 500 13px var(--font-body);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 36px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.filter[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 14px; }
+.rows { display: flex; flex-direction: column; }
+
+.album { position: relative; min-width: 0; }
+.album a { color: inherit; text-decoration: none; display: block; }
+.cover {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--surface);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cover.none {
+  display: flex; align-items: center; justify-content: center;
+  background: repeating-linear-gradient(135deg, var(--surface) 0 8px, var(--paper) 8px 16px);
+  font-family: var(--font-display); font-weight: 700; color: var(--muted);
+}
+.rank {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--muted);
+}
+.artist { font-weight: 600; overflow-wrap: anywhere; }
+.title { color: var(--muted); overflow-wrap: anywhere; }
+.genre { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.hint { font-size: 12px; color: var(--accent); }
+
+.check {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+}
+.check svg { width: 18px; height: 18px; }
+.album.done .check { background: var(--done); border-color: var(--done); color: var(--paper); }
+.album.done .cover img { opacity: .45; filter: grayscale(1); }
+.album.done .artist, .album.done .title { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* Top 10: Karte */
+.grid .album { display: flex; flex-direction: column; gap: 8px; }
+.grid .meta { display: flex; gap: 8px; align-items: flex-start; }
+.grid .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.grid .cover.none { font-size: 56px; }
+.grid .rank-badge {
+  position: absolute; left: 8px; top: 8px;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums;
+  padding: 2px 7px; border-radius: 4px;
+}
+
+/* 11 bis 30: Zeile */
+.rows .album {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rows .album a { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.rows .rank { width: 20px; text-align: right; flex: none; }
+.rows .cover { width: 56px; flex: none; border-radius: 4px; }
+.rows .cover.none { font-size: 20px; }
+.rows .text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14px; }
+
+body.only-open .album.done { display: none; }
+.empty { display: none; color: var(--muted); font-size: 14px; padding: 8px 0; }
+body.only-open section.all-done .empty { display: block; }
+
+footer { color: var(--muted); font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="eyebrow">Pitchfork · Jahresliste</div>
+    <h1>Die 30 besten Electronic-Alben 2026</h1>
+    <p class="lede">Cover antippen, das Album öffnet sich in Spotify. Mit dem Kreis hakst du ab, was du gehört hast.</p>
+  </header>
+
+  <div class="bar">
+    <div class="progress">
+      <div class="progress-label" id="count">0 von 30 gehört</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button class="filter" id="filter" type="button" aria-pressed="false">Nur ungehörte</button>
+  </div>
+
+  <section id="top">
+    <h2>Platz 1 bis 10</h2>
+    <div class="grid" id="grid"></div>
+    <p class="empty">Alle zehn gehört.</p>
+  </section>
+
+  <section id="rest">
+    <h2>Platz 11 bis 30</h2>
+    <div class="rows" id="rows"></div>
+    <p class="empty">Alle gehört.</p>
+  </section>
+
+  <footer>
+    <span>Bei Einträgen mit dem Hinweis „Suche in Spotify“ war kein direkter Album-Link ermittelbar. Der Tipp öffnet dort die Spotify-Suche.</span>
+    <span>Die Haken werden nur auf diesem Gerät gespeichert.</span>
+  </footer>
+</div>
+
+<script>
+var ALBUMS = [
+  [1, "Carmen Villain", "Memoria", "Ambient Dub / Experimental", "3ft2ciSLYU5tmxZGDVuBv3"],
+  [2, "Ibrahim Alfa Jnr.", "Infinite Black Inside", "Leftfield Techno / Footwork / Jazz", "10MEqPNqi2tp7sd14cQ4sI"],
+  [3, "K Wata", "Give U Space", "Dub Techno", "1mFJyEMLd5aAtcVr3SyGQX"],
+  [4, "BFTT", "Loving (Pullman Close)", "Ambient / Rave / Club", "1OizrBfUOT8Cbx03IN40uJ"],
+  [5, "Saint Abdullah / Eomac", "When the Sandbox Has No Edge", "Experimental / Industrial / Hip-Hop-Collage", "2nAJjFuwkgdJNGauAWVFLw"],
+  [6, "Azzi on the Beat", "Mara Gram", "Mara / Afrobeats", "287NdSFCMx4al8xJaLDWWo"],
+  [7, "Djrum", "DJ-Kicks", "DJ-Mix: IDM / Jungle / Jazz / Techno", "3637Bps0b1qKRCV6aK6PiD"],
+  [8, "Martyn", "Music for Existing", "Leftfield Dance / Jazz / Drum'n'Bass", "04HAHgpRzwmtMfKfAa7eMG"],
+  [9, "Laurel Halo", "Midnight Zone (Original Soundtrack)", "Dark Ambient / Drone / Score", "7DhQSiWvbpfQXrX9X4hsMq"],
+  [10, "Boards of Canada", "Inferno", "IDM / Downtempo / Psychedelic Electronica", "0mu3EvWYfNwBfISSg0q03p"],
+  [11, "The Avalanches", "No Bad Memories", "Plunderphonics / Disco / Pop", null],
+  [12, "Loidis", "From the Toolkit of Lovers", "Minimal Techno / Deep House", "6dbpTliEiGiQF6qphsDv2F"],
+  [13, "DJ Plead", "Please", "Club / Downbeat / Ambient", "3MDIlB5tvVGQfBWYodIDBC"],
+  [14, "The Field", "Now You Exist EP", "Loop-Techno / Minimal", null],
+  [15, "Yu Su", "Foundry", "Ambient Dub / Acid / 90s Electronica", "2LSjROSfgkmtXqaGWMZdcb"],
+  [16, "Topdown Dialectic", "False LP A", "Dub Techno / Experimental", "1R570SkqASVYyKJJQAzV5v"],
+  [17, "gyrofield", "Great Jobs", "Drum'n'Bass / Dancehall", "3jbgcdnegykMKrBlZXR9b2"],
+  [18, "Picture", "Uuuuuuuu", "Minimal Techno / Chicago House / Ambient", null],
+  [19, "Debit", "Potpourri", "Guaracha / Acid / Mexican Tribal", "2PSTvJgfKw9lfK8WJFphpd"],
+  [20, "GRRL", "Beetle", "Hyperpop / Club / PC Music", null],
+  [21, "Traumprinz", "Life", "Deep Techno / Melancholy Prog", null],
+  [22, "Seefeel", "Sol.Hz", "Ambient Dub / Shoegaze-Electronica", "4itsHfW3VFZ0nob3mqMCsf"],
+  [23, "Actress", "Radical Frame", "Experimental / Leftfield House / Footwork", "4bvfwACExnuV8cVqmTvneG"],
+  [24, "username / Marsh crane", "OVERTIME", "Footwork", "69TfOic7XKu2PVfleFDVcb"],
+  [25, "Alchemical Sisters", "Alchemical Sisters", "House / Acid / Breaks / Prog", "2WM273A8zVW7WbKCZpSLAV"],
+  [26, "Ghost Dubs", "Oblique", "Dub Techno", "70V6rPyiSPc4pOrJErMI9J"],
+  [27, "Various Artists", "Mzansi Bass Curated by Shannen SP", "Gqom / 3step / Amapiano", null],
+  [28, "xavisphone", "balança e paixão", "Brazilian Funk / Dub", "7E13oNmQjEZ42wSAtFCNF0"],
+  [29, "Visible Cloaks", "Paradessence", "Kankyō Ongaku / Ambient", "42FhMWVYSCGaHoNZgGb7YS"],
+  [30, "Four Tet", "Album unter Wingdings-Alias (Symbol-Titel)", "House / UK Garage", null, "Four Tet"]
+];
+
+var KEY = "electronic-2026-heard";
+var heard = {};
+try { heard = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { heard = {}; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(heard)); } catch (e) {} }
+
+function el(tag, cls, text) {
+  var n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+function build(a, big) {
+  var rank = a[0], artist = a[1], title = a[2], genre = a[3], id = a[4];
+  var href = id
+    ? "https://open.spotify.com/album/" + id
+    : "https://open.spotify.com/search/" + encodeURIComponent(a[5] || (artist + " " + title));
+
+  var card = el("div", "album");
+  card.dataset.rank = rank;
+
+  var link = el("a");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.setAttribute("aria-label", "Platz " + rank + ": " + artist + ", " + title + (id ? ", in Spotify öffnen" : ", in Spotify suchen"));
+
+  var cover = el("div", "cover" + (id ? "" : " none"));
+  if (id) {
+    var img = el("img");
+    img.src = "covers/" + rank + ".jpg";
+    img.alt = "";
+    img.loading = big ? "eager" : "lazy";
+    img.width = 300; img.height = 300;
+    cover.appendChild(img);
+  } else {
+    cover.textContent = rank;
+  }
+
+  var text = el("div", "text");
+  text.appendChild(el("span", "artist", artist));
+  text.appendChild(el("span", "title", title));
+  text.appendChild(el("span", "genre", genre));
+  if (!id) text.appendChild(el("span", "hint", "Suche in Spotify"));
+
+  var btn = el("button", "check");
+  btn.type = "button";
+  btn.innerHTML = CHECK;
+  btn.addEventListener("click", function () {
+    if (heard[rank]) delete heard[rank]; else heard[rank] = 1;
+    save();
+    paint();
+  });
+
+  if (big) {
+    cover.appendChild(el("span", "rank-badge", String(rank).padStart(2, "0")));
+    link.appendChild(cover);
+    card.appendChild(link);
+    var meta = el("div", "meta");
+    var tlink = el("a");
+    tlink.href = href; tlink.target = "_blank"; tlink.rel = "noopener";
+    tlink.style.flex = "1"; tlink.style.minWidth = "0";
+    tlink.tabIndex = -1; tlink.setAttribute("aria-hidden", "true");
+    tlink.appendChild(text);
+    meta.appendChild(tlink);
+    meta.appendChild(btn);
+    card.appendChild(meta);
+  } else {
+    link.appendChild(el("span", "rank", String(rank)));
+    link.appendChild(cover);
+    link.appendChild(text);
+    card.appendChild(link);
+    card.appendChild(btn);
+  }
+  return card;
+}
+
+var grid = document.getElementById("grid"), rows = document.getElementById("rows");
+ALBUMS.forEach(function (a) { (a[0] <= 10 ? grid : rows).appendChild(build(a, a[0] <= 10)); });
+
+function paint() {
+  var n = 0;
+  document.querySelectorAll(".album").forEach(function (c) {
+    var done = !!heard[c.dataset.rank];
+    if (done) n++;
+    c.classList.toggle("done", done);
+    var b = c.querySelector(".check");
+    b.setAttribute("aria-pressed", done ? "true" : "false");
+    b.setAttribute("aria-label", done ? "Als ungehört markieren" : "Als gehört markieren");
+  });
+  document.getElementById("count").textContent = n + " von " + ALBUMS.length + " gehört";
+  document.getElementById("fill").style.width = (100 * n / ALBUMS.length) + "%";
+  ["top", "rest"].forEach(function (id) {
+    var s = document.getElementById(id);
+    s.classList.toggle("all-done", !s.querySelector(".album:not(.done)"));
+  });
+}
+paint();
+
+var filter = document.getElementById("filter");
+filter.addEventListener("click", function () {
+  var on = filter.getAttribute("aria-pressed") !== "true";
+  filter.setAttribute("aria-pressed", on ? "true" : "false");
+  document.body.classList.toggle("only-open", on);
+});
+</script>
+</body>
+</html>
