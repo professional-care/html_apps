@@ -7,21 +7,17 @@ Wochencheck mit Stufenvorschlag, Verlauf mit Fotos, Push-Erinnerungen.
 
 - `public/` die App (ohne Build-Schritt). Alle Einträge und Fotos liegen nur am Gerät (IndexedDB).
 - `api/` drei kleine Vercel-Funktionen für Push. Der Server speichert nur das Push-Abo und die
-  zwei Erinnerungszeiten. Er schickt nur "morgens" oder "abends"; den Text berechnet die App am Gerät.
+  zwei Erinnerungszeiten (privater Vercel-Blob-Store). Er schickt nur "morgens" oder "abends"; den Text berechnet die App am Gerät.
 - `ops/` Vorlage, um den Mac Mini als genauen Taktgeber zu nutzen.
 - `test/` Tests der Planlogik: `npm test`.
 
 ## Einrichten auf Vercel
 
-1. Neues Vercel-Projekt aus diesem Repository, **Root Directory: `hautplan`**, Framework: Other.
-2. Im Projekt unter Storage eine Upstash-Redis-Datenbank verbinden (setzt `KV_REST_API_URL` und
-   `KV_REST_API_TOKEN` oder `UPSTASH_REDIS_REST_URL` und `UPSTASH_REDIS_REST_TOKEN`).
-3. Schlüssel erzeugen: `npx web-push generate-vapid-keys`
-4. Umgebungsvariablen setzen:
-   - `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`
-   - `VAPID_SUBJECT` z. B. `mailto:eine-adresse@example.com`
-   - `CRON_SECRET` ein langer Zufallswert
-5. Deployen.
+1. Vercel-Projekt aus diesem Repository, **Root Directory: `hautplan`**, Framework: Other.
+2. Einen privaten Blob-Store mit dem Projekt verbinden (setzt `BLOB_READ_WRITE_TOKEN`). Dort liegen
+   die Push-Abos und das Schlüsselpaar für Push, das der Server beim ersten Aufruf selbst erzeugt.
+3. Umgebungsvariable `CRON_SECRET` setzen: ein langer Zufallswert. Damit ist `/api/tick` geschützt.
+4. Deployen.
 
 ## Wer löst die Erinnerungen aus?
 

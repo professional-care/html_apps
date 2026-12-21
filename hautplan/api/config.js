@@ -1,4 +1,11 @@
-module.exports = (req, res) => {
-  if (!process.env.VAPID_PUBLIC_KEY) return res.status(500).json({ error: 'VAPID_PUBLIC_KEY fehlt' });
-  res.status(200).json({ publicKey: process.env.VAPID_PUBLIC_KEY });
+const { ready } = require('./_lib');
+
+module.exports = async (req, res) => {
+  try {
+    const data = await ready();
+    res.status(200).json({ publicKey: data.vapid.publicKey });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: 'Speicher nicht erreichbar' });
+  }
 };

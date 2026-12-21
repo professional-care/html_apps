@@ -3,11 +3,13 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "test": "node test/plan.test.js",
-    "vapid": "web-push generate-vapid-keys"
+    "test": "node test/plan.test.js"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.1",
     "web-push": "^3.6.7"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
