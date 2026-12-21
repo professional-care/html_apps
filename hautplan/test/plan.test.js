@@ -63,4 +63,7 @@ assert.ok(!P.day(s2, '2026-12-29').gelDue && P.day(s2, '2026-12-31').gelDue);
 // Texte
 assert.match(P.slotMessage(P.defaults('2026-12-22'), '2026-12-23', 'pm').title, /Gel/);
 assert.match(P.slotMessage(st, '2026-12-21', 'pm').body, /Dein Plan startet/);
+assert.equal(P.slotMessage(P.defaults('2026-12-22'), '2026-12-23', 'pm').go, 'pm');
+assert.equal(P.slotMessage(P.defaults('2026-12-22'), '2026-12-24', 'am').go, 'check');
+assert.equal(P.slotMessage(P.defaults('2026-12-22'), '2026-12-27', 'pm').go, 'week');
 console.log('Planlogik: alle Tests bestanden');

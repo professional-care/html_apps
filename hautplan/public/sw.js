@@ -2,7 +2,7 @@
    was in der Benachrichtigung steht, wird hier aus den lokalen Daten berechnet. */
 importScripts('plan.js', 'store.js');
 
-var CACHE = 'hautplan-v1';
+var CACHE = 'hautplan-v2';
 var SHELL = ['./', 'index.html', 'app.css', 'app.js', 'plan.js', 'store.js', 'manifest.webmanifest', 'icons/icon-192.png'];
 
 self.addEventListener('install', function (e) {
@@ -34,15 +34,19 @@ self.addEventListener('push', function (e) {
     else msg = { title: 'Hautplan', body: 'Zeit für deine Hautpflege.' };
     // iOS verlangt zu jeder Push-Nachricht eine sichtbare Benachrichtigung.
     return self.registration.showNotification(msg.title, {
-      body: msg.body, tag: 'hautplan-' + slot, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png'
+      body: msg.body, tag: 'hautplan-' + slot, data: { go: msg.go || 'heute' }, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png'
     });
   }));
 });
 
+// Antippen oeffnet die App gleich beim passenden Schritt.
 self.addEventListener('notificationclick', function (e) {
+  var go = (e.notification.data && e.notification.data.go) || 'heute';
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
-    for (var i = 0; i < list.length; i++) if ('focus' in list[i]) return list[i].focus();
-    return self.clients.openWindow('./');
+    for (var i = 0; i < list.length; i++) {
+      if ('focus' in list[i]) { list[i].postMessage({ go: go }); return list[i].focus(); }
+    }
+    return self.clients.openWindow('./?go=' + go);
   }));
 });

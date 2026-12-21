@@ -130,15 +130,15 @@
 
   function slotMessage(st, date, slot) {
     var d = day(st, date);
-    if (!d.active) return { title: 'Hautplan', body: 'Dein Plan startet bald. Schau kurz rein.' };
+    if (!d.active) return { title: 'Hautplan', body: 'Dein Plan startet bald. Schau kurz rein.', go: 'heute' };
     if (slot === 'am') {
-      if (d.susDue && !d.log.sus) return { title: 'Heute früh: Suspension', body: 'Unter der Dusche auftragen, 1 bis 5 Minuten einwirken lassen, gründlich abwaschen. Danach eincremen.' };
-      if (d.checkDue && !d.log.check) return { title: 'Kurzer Hautcheck', body: 'Wie geht es deiner Haut heute? Zehn Sekunden, dann eincremen.' };
-      return { title: 'Guten Morgen', body: 'Eincremen nicht vergessen.' };
+      if (d.susDue && !d.log.sus) return { title: 'Heute früh: Suspension', body: 'Unter der Dusche auftragen, 1 bis 5 Minuten einwirken lassen, gründlich abwaschen. Danach eincremen.', go: 'am' };
+      if (d.checkDue && !d.log.check) return { title: 'Kurzer Hautcheck', body: 'Wie geht es deiner Haut heute? Zehn Sekunden, dann eincremen.', go: 'check' };
+      return { title: 'Guten Morgen', body: 'Eincremen nicht vergessen.', go: 'am' };
     }
-    if (d.gelDue && !d.log.gel) return { title: 'Heute Abend: Gel', body: 'Gesicht waschen, gut abtrocknen, erbsengroße Menge dünn auftragen. Danach eincremen.' };
-    if (pendingWeek(st, date)) return { title: 'Wochencheck', body: 'Kurz anschauen, wie die Woche war, und die nächste Stufe festlegen.' };
-    return { title: 'Guten Abend', body: 'Eincremen nicht vergessen.' };
+    if (d.gelDue && !d.log.gel) return { title: 'Heute Abend: Gel', body: 'Gesicht waschen, gut abtrocknen, erbsengroße Menge dünn auftragen. Danach eincremen.', go: 'pm' };
+    if (pendingWeek(st, date)) return { title: 'Wochencheck', body: 'Kurz anschauen, wie die Woche war, und die nächste Stufe festlegen.', go: 'week' };
+    return { title: 'Guten Abend', body: 'Eincremen nicht vergessen.', go: 'pm' };
   }
 
   g.Plan = {
