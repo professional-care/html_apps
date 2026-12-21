@@ -119,3 +119,5 @@ nav button.on { color: var(--accent); font-weight: 700; }
 .setup { max-width: 440px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 48px) 24px 40px; display: grid; gap: 6px; }
 .setup .logo { font-size: 56px; color: var(--accent); line-height: 1; }
 .setup .btn { margin-top: 12px; }
+
+.card.hit { border-color: var(--accent); box-shadow: 0 0 0 3px var(--soft); transition: box-shadow .3s, border-color .3s; }

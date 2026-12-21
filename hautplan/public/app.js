@@ -68,12 +68,12 @@
     if (!st.control && P.diff(t, st.start) >= 21) h += banner('info', 'Kontrolltermin für Februar ausmachen und im Plan eintragen.', 'tab-plan', 'Eintragen');
     if (st.control && P.diff(st.control, t) >= 0 && P.diff(st.control, t) <= 14) h += banner('info', 'Kontrolltermin am ' + nice(st.control) + '. Im Verlauf findest du die Zusammenfassung.');
 
-    h += '<section class="card"><h2>Morgen <span>bei ' + (d.am === 'papa' ? 'Papa' : 'Mama') + '</span></h2>';
+    h += '<section class="card" id="card-am"><h2>Morgen <span>bei ' + (d.am === 'papa' ? 'Papa' : 'Mama') + '</span></h2>';
     if (d.susDue) h += task(t, 'sus', 'Suspension', 'unter der Dusche, 1 bis 5 Minuten, gründlich abwaschen', d.log.sus);
     else if (d.susBlocked) h += '<p class="skip">Suspension fällt heute aus, sie liegt bei Mama.</p>';
     h += task(t, 'amCream', 'Eincremen', 'CeraVe, auch an Tagen ohne Behandlung', d.log.amCream) + '</section>';
 
-    h += '<section class="card"><h2>Abend <span>bei ' + (d.pm === 'papa' ? 'Papa' : 'Mama') + '</span></h2>';
+    h += '<section class="card" id="card-pm"><h2>Abend <span>bei ' + (d.pm === 'papa' ? 'Papa' : 'Mama') + '</span></h2>';
     if (d.gelDue) h += task(t, 'gel', 'Gel', 'Gesicht waschen, ganz trocknen lassen, erbsengroß und dünn', d.log.gel);
     else if (d.gelBlocked) h += '<p class="skip">Gel fällt heute aus, es liegt bei Mama.</p>';
     h += task(t, 'pmCream', 'Eincremen', d.gelDue ? 'ein paar Minuten nach dem Gel' : 'CeraVe', d.log.pmCream) + '</section>';
@@ -357,11 +357,33 @@
     save().then(render);
   });
 
+  /* Einstieg aus einer Erinnerung: gleich zum passenden Schritt. */
+  function goTo(go) {
+    if (!st) return;
+    tab = 'heute'; sheet = null;
+    if (go === 'check') actions['open-check']();
+    else if (go === 'week') actions['open-week']();
+    render();
+    var card = (go === 'am' || go === 'pm') && document.getElementById('card-' + go);
+    if (card) {
+      card.scrollIntoView({ block: 'center' });
+      card.classList.add('hit');
+      setTimeout(function () { card.classList.remove('hit'); }, 1600);
+    } else window.scrollTo(0, 0);
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (e) {
+    if (e.data && e.data.go) goTo(e.data.go);
+  });
+
   document.addEventListener('visibilitychange', function () { if (!document.hidden && !sheet) render(); });
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 
-  Promise.all([Store.get('state'), loadPhotos()]).then(function (r) { st = r[0] || null; render(); })
+  Promise.all([Store.get('state'), loadPhotos()]).then(function (r) {
+    st = r[0] || null; render();
+    var go = new URLSearchParams(location.search).get('go');
+    if (go) { history.replaceState(null, '', location.pathname); goTo(go); }
+  })
     .catch(function () { app.innerHTML = '<div class="setup"><h1>Hautplan</h1><p>Der Speicher dieses Browsers ist nicht verfügbar. Bitte nicht im privaten Modus öffnen.</p></div>'; });
 })();
