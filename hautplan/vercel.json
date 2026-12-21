@@ -1,0 +1,9 @@
+{
+  "crons": [
+    { "path": "/api/tick?slot=am", "schedule": "0 5 * * *" },
+    { "path": "/api/tick?slot=pm", "schedule": "0 18 * * *" }
+  ],
+  "headers": [
+    { "source": "/sw.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

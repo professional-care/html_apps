@@ -1,0 +1,13 @@
+{
+  "name": "hautplan",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node test/plan.test.js",
+    "vapid": "web-push generate-vapid-keys"
+  },
+  "dependencies": {
+    "web-push": "^3.6.7"
+  },
+  "engines": { "node": ">=20" }
+}
