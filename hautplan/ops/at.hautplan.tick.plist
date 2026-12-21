@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Mac Mini als genauer Taktgeber: ruft alle 5 Minuten /api/tick auf.
+     DEINE-DOMAIN und DEIN-CRON-SECRET ersetzen, dann:
+       cp at.hautplan.tick.plist ~/Library/LaunchAgents/
+       launchctl load ~/Library/LaunchAgents/at.hautplan.tick.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>at.hautplan.tick</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/usr/bin/curl</string>
+    <string>-fsS</string>
+    <string>-m</string><string>30</string>
+    <string>-H</string><string>Authorization: Bearer DEIN-CRON-SECRET</string>
+    <string>https://DEINE-DOMAIN/api/tick</string>
+  </array>
+  <key>StartInterval</key><integer>300</integer>
+  <key>RunAtLoad</key><true/>
+</dict>
+</plist>
